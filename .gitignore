@@ -1,0 +1,26 @@
+# secrets — NEVER commit
+.env
+.env.local
+.env.*.local
+
+# deps / build
+node_modules
+.next
+dist
+build
+*.tsbuildinfo
+
+# payload generated
+src/payload-types.ts.bak
+
+# downloaded open datasets (fetched at build/import time)
+data/cache/
+*.gz
+*.zip
+kanjidic2.xml
+JmdictFurigana.json
+
+# os / editor
+.DS_Store
+*.log
+coverage
