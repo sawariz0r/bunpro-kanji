@@ -17,7 +17,8 @@
     "sync": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/sync-live.ts",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
-    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap"
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "seed:admin": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/seed-admin.ts"
   },
   "dependencies": {
     "@payloadcms/db-mongodb": "3.85.1",
