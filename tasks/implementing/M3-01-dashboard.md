@@ -1,14 +1,14 @@
 ---
 id: M3-01
 title: Dashboard (due, lessons, calibration, forecast, distribution)
-stage: backlog
+stage: implementing
 area: frontend
 milestone: M3
 priority: P1
 slice: false
 depends_on: [M2-04]
 created: 2026-06-10
-owner:
+owner: subagent-m3
 ---
 
 ## Goal

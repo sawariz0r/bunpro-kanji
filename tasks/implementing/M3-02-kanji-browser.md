@@ -1,14 +1,14 @@
 ---
 id: M3-02
 title: Kanji browser + detail pages
-stage: backlog
+stage: implementing
 area: frontend
 milestone: M3
 priority: P2
 slice: false
 depends_on: [M2-04]
 created: 2026-06-10
-owner:
+owner: subagent-m3
 ---
 
 ## Goal

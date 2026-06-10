@@ -1,14 +1,14 @@
 ---
 id: M3-03
 title: Settings (batch size, cap, bunproKnown toggle, sync, token status)
-stage: backlog
+stage: implementing
 area: frontend
 milestone: M3
 priority: P2
 slice: false
 depends_on: [M1-04]
 created: 2026-06-10
-owner:
+owner: subagent-m3
 ---
 
 ## Goal
