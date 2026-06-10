@@ -56,7 +56,13 @@ Cross-link related decisions with `[[D-NN]]`. When superseding, add a new entry 
 - **Decision:** Own SRS engine with classic intervals (1→4h … 9→Burned). Ignore Bunpro's scheduler entirely for kanji.
 - **Consequences:** Simpler, well-understood engine; revisit FSRS post-v1.
 
-_(Add D-09, … as decisions land.)_
+### D-09 · Next 16.2 + Payload 3.85; scaffold via degit, not the interactive CLI · Accepted · 2026-06-10
+- **Context:** `create-payload-app` requires a TTY (uses `@clack/prompts`) and hangs/errors in a headless agent (`uv_tty_init EINVAL`) — it stalled a subagent for ~30 min with zero output.
+- **Decision:** Pin Next `16.2.7` + React `19.2.6` + Payload/`@payloadcms/*` `3.85.1`. Source the app from the official blank template via `degit payloadcms/payload/templates/blank`, then trim: drop `@payloadcms/plugin-mcp`, `Folders`/`Tags` collections, Playwright e2e; pin `workspace:*` → `3.85.1`; standardize env var on `DATABASE_URI`; revert `Media.ts` off the HEAD-only `createFolderField`/`createTagField` APIs (not in published 3.85.1).
+- **Rationale:** `@payloadcms/next@3.85.1` peer allows Next `>=16.2.6 <17`; matching the template's intended Next-16 idioms (turbopack config) is lower-friction than downgrading to 15.4. degit is deterministic + TTY-free.
+- **Consequences:** Tailwind v4 used (no config file). Future agents must NOT run `create-payload-app` headless. Keep deps pinned; bump deliberately.
+
+_(Add D-10, … as decisions land.)_
 
 ---
 
