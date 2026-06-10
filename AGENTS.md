@@ -16,7 +16,7 @@ You start with **no memory of prior chats** — orient yourself like this:
 3. **To work a task:** move its file `todo/ → implementing/`, set `stage: implementing` + `owner`, do the work, then move to `ceo-review/` with the **Outcome** filled in. Full workflow in [tasks/README.md](tasks/README.md).
 4. **Record as you go:** new decisions/learnings → `docs/DECISIONS.md`; correct this file when a rule changes.
 
-**Status:** _2026-06-10 — M0-01 DONE (in `ceo-review`): Next 16.2.7 + Payload 3.85.1 + Mongo (Docker :27018) + Tailwind v4 + `/healthz`; typecheck/lint/build/dev all green; commit `18356db`. Dev runs on port 3002 locally (3000 taken). Next up: M0-02 (config constants) → M1-01 (collections) → M1-02 (Bunpro client) ∥ M1-03 (importers) → M1-04 (sync+seed) → M1-05 (live verify, run by orchestrator only). Pick up from `tasks/todo/`._
+**Status:** _2026-06-10 — **M0 + M1 COMPLETE** (7 tasks in `tasks/ceo-review/` awaiting CEO). Data spine done & verified: collections, read-only Bunpro client, KANJIDIC2/JmdictFurigana importers, sync pipeline. Live sync verified clean (SyncRun success; vocab 1530 / kanji 855 / anchors 1970 / cards 855; 87 in-deck known kanji). 47 tests green; typecheck/lint/build green. **Dev DB on Mongo :27018 is seeded** (`pnpm seed` fixtures or `pnpm sync` live; live cooldown 1h — don't spam). Dev server: `pnpm dev` (port 3000, falls back to 3002). Now in **M2 — study loop**: M2-01 SRS engine (pure) → study backend (queues/answer-check/apply/reveal) → reviews+calibration+reveal UI (keyboard-first, wanakana) → lessons. See `docs/STUDY.md` for the study-layer contract. Pick up from `tasks/todo/` (or `backlog/` for M2+)._
 
 ---
 

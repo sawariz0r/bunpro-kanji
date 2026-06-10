@@ -1,14 +1,14 @@
 ---
 id: M2-01
 title: SRS engine (classic WaniKani intervals)
-stage: backlog
+stage: implementing
 area: foundations
 milestone: M2
 priority: P0
 slice: false
 depends_on: [M1-01, M0-02]
 created: 2026-06-10
-owner:
+owner: subagent-srs
 ---
 
 ## Goal
