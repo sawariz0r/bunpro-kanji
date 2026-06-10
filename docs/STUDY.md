@@ -92,3 +92,4 @@ interface SessionSummary {
 ## Notes
 - `Vocab.kana` is mostly null today; resolve whole-word readings via JmdictFurigana at queue-build time. If a word is in neither JmdictFurigana nor `Vocab.kana`, skip its `reading` task (degrade — don't block the card; the meaning task still runs).
 - Keep `check.ts` PURE and importable on the client (no `payload`, no `fs`). Levenshtein lives here.
+- **Implemented (M2-06):** lib functions take `payload` as their first arg; the `actions.ts` server actions inject it and match the signatures above. `StudyItem.mode` is `'review'|'calibration'`; **lesson items reuse the shape and the UI knows it's a lesson from which queue it called** (`getLessonBatch`) — `submitSession(result, mode)` takes the authoritative `mode`. Client imports `./check`, `./types`, `./labels` directly (never the barrel) to avoid pulling `payload` into the bundle.
