@@ -1,14 +1,14 @@
 ---
 id: M2-03
 title: Lessons (batch unlock + immediate quiz)
-stage: backlog
+stage: implementing
 area: frontend
 milestone: M2
 priority: P1
 slice: false
 depends_on: [M2-01]
 created: 2026-06-10
-owner:
+owner: subagent-lessons
 ---
 
 ## Goal
