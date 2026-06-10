@@ -1,6 +1,16 @@
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
+import {
+  getRecentlyBurned,
+  getReviewForecast,
+  getStageDistribution,
+  getSyncStatus,
+  timeAgo,
+} from '@/lib/dashboard'
+import { DashboardForecast } from './_ui/DashboardForecast'
+import { DashboardRecentBurns } from './_ui/DashboardRecentBurns'
+import { DashboardStageChart } from './_ui/DashboardStageChart'
 import { ButtonLink, Card } from './_ui/primitives'
 import { getCalibrationQueue, getLessonBatch, getReviewQueue } from './study/actions'
 
@@ -16,34 +26,6 @@ type Activity = {
   unit: string
   cta: string
   empty: string
-}
-
-function timeAgo(date: Date): string {
-  const s = Math.floor((Date.now() - date.getTime()) / 1000)
-  if (s < 60) return 'just now'
-  const m = Math.floor(s / 60)
-  if (m < 60) return `${m} min ago`
-  const h = Math.floor(m / 60)
-  if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`
-  const d = Math.floor(h / 24)
-  return `${d} day${d === 1 ? '' : 's'} ago`
-}
-
-async function latestSync(): Promise<{ when: Date; status: string } | null> {
-  const payload = await getPayload({ config })
-  // The (frontend) layout already gates auth; this is a simple read of the
-  // latest run for the "last synced" line.
-  const { docs } = await payload.find({
-    collection: 'syncRuns',
-    sort: '-startedAt',
-    limit: 1,
-    depth: 0,
-  })
-  const doc = docs[0]
-  if (!doc) return null
-  const ts = doc.finishedAt ?? doc.startedAt
-  if (!ts) return null
-  return { when: new Date(ts), status: String(doc.status ?? '') }
 }
 
 function ActivityCard({ a }: { a: Activity }) {
@@ -88,11 +70,16 @@ function ActivityCard({ a }: { a: Activity }) {
 }
 
 export default async function HomePage() {
-  const [reviews, calibration, lessons, sync] = await Promise.all([
+  const payload = await getPayload({ config })
+  // The (frontend) layout already gates auth; these are simple read-model queries.
+  const [reviews, calibration, lessons, forecast, distribution, burned, sync] = await Promise.all([
     getReviewQueue(),
     getCalibrationQueue(),
     getLessonBatch(),
-    latestSync(),
+    getReviewForecast(payload),
+    getStageDistribution(payload),
+    getRecentlyBurned(payload),
+    getSyncStatus(payload),
   ])
 
   const activities: Activity[] = [
@@ -149,12 +136,28 @@ export default async function HomePage() {
         </Card>
       )}
 
+      <div className="mt-10 flex flex-col gap-3">
+        <DashboardForecast days={forecast} />
+        <DashboardStageChart buckets={distribution} />
+        <DashboardRecentBurns burned={burned} />
+      </div>
+
       <p className="mt-8 text-xs text-[var(--color-faint)]">
         {sync ? (
-          <>
-            Last synced {timeAgo(sync.when)}
-            {sync.status && sync.status !== 'success' ? ` · ${sync.status}` : ''}
-          </>
+          sync.lastStatus === 'success' ? (
+            <>Last synced {sync.lastAt ? timeAgo(sync.lastAt) : 'recently'}</>
+          ) : (
+            <>
+              {sync.lastSuccessAt
+                ? `Last synced ${timeAgo(sync.lastSuccessAt)}`
+                : 'No successful sync yet'}
+              {sync.lastStatus === 'error'
+                ? ' · latest sync failed — studying from local data'
+                : sync.lastStatus
+                  ? ` · sync ${sync.lastStatus}`
+                  : ''}
+            </>
+          )
         ) : (
           'No sync runs recorded yet.'
         )}

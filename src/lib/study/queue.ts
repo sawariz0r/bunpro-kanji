@@ -15,7 +15,7 @@
 import type { Payload } from 'payload'
 
 import { LESSONS, READING_CONTRAST } from '@/config'
-import type { Anchor, Kanji, KanjiCard, Vocab } from '@/payload-types'
+import type { Anchor, Kanji, KanjiCard, Setting, Vocab } from '@/payload-types'
 import { isDue } from '@/lib/srs'
 import { getJmdictFurigana, type FuriganaIndex } from '@/lib/datasets/furigana'
 
@@ -217,6 +217,45 @@ function kanjiOf(card: KanjiCard): Kanji | null {
   return typeof card.kanji === 'object' ? (card.kanji as Kanji) : null
 }
 
+/** Start of the current UTC day — the rollover clock for the daily lesson cap. */
+function startOfUtcDay(now: Date): Date {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
+}
+
+/**
+ * Resolve the user's lesson sizing from the `settings` global, falling back to
+ * the config defaults. Returns positive ints (defends against bad stored data).
+ */
+async function lessonSizing(payload: Payload): Promise<{ batchSize: number; dailyCap: number }> {
+  let batchSize: number = LESSONS.batchSize
+  let dailyCap: number = LESSONS.dailyCap
+  try {
+    const s = (await payload.findGlobal({ slug: 'settings' })) as Setting | null
+    if (s) {
+      if (Number.isInteger(s.lessonBatchSize) && s.lessonBatchSize > 0) {
+        batchSize = s.lessonBatchSize
+      }
+      if (Number.isInteger(s.dailyLessonCap) && s.dailyLessonCap > 0) {
+        dailyCap = s.dailyLessonCap
+      }
+    }
+  } catch {
+    // Settings global unavailable — fall back to config defaults.
+  }
+  return { batchSize, dailyCap }
+}
+
+/** New kanji learned today (UTC): cards whose `unlockedAt` is today or later. */
+async function lessonsLearnedToday(payload: Payload, now: Date): Promise<number> {
+  const { totalDocs } = await payload.find({
+    collection: 'kanjiCards',
+    where: { unlockedAt: { greater_than_equal: startOfUtcDay(now).toISOString() } },
+    limit: 0,
+    depth: 0,
+  })
+  return totalDocs
+}
+
 // ---------------------------------------------------------------------------
 // Public builders
 // ---------------------------------------------------------------------------
@@ -313,14 +352,21 @@ export async function buildCalibrationQueue(
 /**
  * Lesson batch: unlearned cards (`seedStage===0 && !calibrated &&
  * unlockedAt==null`), ranked by (support desc, avgWordSrs desc, freqRank asc),
- * sliced to the effective batch size (LESSONS.batchSize for now; Settings
- * override lands in M3). Items carry teaching data (meanings, on/kun, anchors)
- * plus a [meaning, reading] task pair for the post-teach quiz.
+ * sliced to the effective limit. The limit honours the Settings global:
+ *   limit = max(0, min(lessonBatchSize, dailyLessonCap − lessonsLearnedToday))
+ * (both prefs fall back to the LESSONS config defaults). Items carry teaching
+ * data (meanings, on/kun, anchors) plus a [meaning, reading] task pair for the
+ * post-teach quiz.
  */
 export async function buildLessonBatch(
   payload: Payload,
   now: Date = new Date(),
 ): Promise<StudyItem[]> {
+  const { batchSize, dailyCap } = await lessonSizing(payload)
+  const learnedToday = await lessonsLearnedToday(payload, now)
+  const limit = Math.max(0, Math.min(batchSize, dailyCap - learnedToday))
+  if (limit === 0) return []
+
   const { docs } = await payload.find({
     collection: 'kanjiCards',
     where: {
@@ -350,7 +396,7 @@ export async function buildLessonBatch(
     return fa - fb
   })
 
-  const batch = cards.slice(0, LESSONS.batchSize)
+  const batch = cards.slice(0, limit)
 
   const furigana = await getJmdictFurigana()
   const items: StudyItem[] = []

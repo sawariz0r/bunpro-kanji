@@ -13,6 +13,7 @@ import { Anchors } from './collections/Anchors'
 import { KanjiCards } from './collections/KanjiCards'
 import { ReviewLogs } from './collections/ReviewLogs'
 import { SyncRuns } from './collections/SyncRuns'
+import { Settings } from './globals/Settings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -25,6 +26,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Vocab, Kanji, Anchors, KanjiCards, ReviewLogs, SyncRuns],
+  globals: [Settings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

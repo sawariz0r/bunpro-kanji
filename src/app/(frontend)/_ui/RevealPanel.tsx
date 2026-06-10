@@ -26,6 +26,51 @@ function ReadingRow({ label, items }: { label: string; items: string[] }) {
   )
 }
 
+/** The anchor-word list — shared by the reveal panel and the kanji detail page. */
+export function AnchorList({
+  anchors,
+  target,
+  className,
+}: {
+  anchors: AnchorView[]
+  target: string
+  className?: string
+}) {
+  return (
+    <ul className={cn('flex flex-col gap-2', className)}>
+      {anchors.map((a, i) => (
+        <li
+          key={a.word + i}
+          className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-3 transition-colors hover:border-[var(--color-border-bright)]"
+        >
+          <KanjiInWord
+            word={a.word}
+            target={target}
+            accent="var(--color-reading)"
+            className="text-2xl leading-none"
+          />
+          {a.wholeReading && (
+            <span className="font-kanji text-sm text-[var(--color-muted)]">{a.wholeReading}</span>
+          )}
+          <span className="text-sm text-[var(--color-fg)]">{a.meaning}</span>
+
+          <span className="ml-auto flex items-center gap-2">
+            {a.readingInWord && (
+              <span
+                className="rounded-md bg-[var(--color-reading-soft)] px-2 py-0.5 font-kanji text-xs text-[var(--color-reading)]"
+                title="reading this kanji takes here"
+              >
+                {a.readingInWord}
+              </span>
+            )}
+            <SrsBadge group={a.srsGroup} label={a.srsLabel} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /**
  * The reveal — the product's emotional payoff. Connects the kanji back to the
  * Bunpro words Oscar already owns. Anchors sorted by SRS group descending so
@@ -74,39 +119,7 @@ export function RevealPanel({ data, className }: { data: RevealData; className?:
             )}
           </p>
 
-          <ul className="flex flex-col gap-2">
-            {anchors.map((a, i) => (
-              <li
-                key={a.word + i}
-                className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-3 transition-colors hover:border-[var(--color-border-bright)]"
-              >
-                <KanjiInWord
-                  word={a.word}
-                  target={data.kanji}
-                  accent="var(--color-reading)"
-                  className="text-2xl leading-none"
-                />
-                {a.wholeReading && (
-                  <span className="font-kanji text-sm text-[var(--color-muted)]">
-                    {a.wholeReading}
-                  </span>
-                )}
-                <span className="text-sm text-[var(--color-fg)]">{a.meaning}</span>
-
-                <span className="ml-auto flex items-center gap-2">
-                  {a.readingInWord && (
-                    <span
-                      className="rounded-md bg-[var(--color-reading-soft)] px-2 py-0.5 font-kanji text-xs text-[var(--color-reading)]"
-                      title="reading this kanji takes here"
-                    >
-                      {a.readingInWord}
-                    </span>
-                  )}
-                  <SrsBadge group={a.srsGroup} label={a.srsLabel} />
-                </span>
-              </li>
-            ))}
-          </ul>
+          <AnchorList anchors={anchors} target={data.kanji} />
         </div>
       ) : (
         <p className="pt-6 text-sm text-[var(--color-faint)]">
