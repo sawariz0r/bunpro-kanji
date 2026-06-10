@@ -1,14 +1,14 @@
 ---
 id: M2-04
 title: Reviews — keyboard-first loop with wanakana input
-stage: backlog
+stage: implementing
 area: frontend
 milestone: M2
 priority: P0
 slice: false
 depends_on: [M2-01]
 created: 2026-06-10
-owner:
+owner: subagent-study-ui
 ---
 
 ## Goal

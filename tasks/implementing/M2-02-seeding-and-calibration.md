@@ -1,14 +1,14 @@
 ---
 id: M2-02
 title: Seeding + calibration flow
-stage: backlog
+stage: implementing
 area: frontend
 milestone: M2
 priority: P0
 slice: false
 depends_on: [M2-01, M1-04]
 created: 2026-06-10
-owner:
+owner: subagent-study-ui
 ---
 
 ## Goal
