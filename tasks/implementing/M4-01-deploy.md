@@ -1,14 +1,14 @@
 ---
 id: M4-01
 title: Deploy — Dockerfile, Coolify, cron, docs, README risks
-stage: backlog
+stage: implementing
 area: infra
 milestone: M4
 priority: P2
 slice: false
 depends_on: [M1-04]
 created: 2026-06-10
-owner:
+owner: deploy-subagent
 ---
 
 ## Goal
