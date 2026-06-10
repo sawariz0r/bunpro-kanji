@@ -69,6 +69,12 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    vocab: Vocab;
+    kanji: Kanji;
+    anchors: Anchor;
+    kanjiCards: KanjiCard;
+    reviewLogs: ReviewLog;
+    syncRuns: SyncRun;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +84,12 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    vocab: VocabSelect<false> | VocabSelect<true>;
+    kanji: KanjiSelect<false> | KanjiSelect<true>;
+    anchors: AnchorsSelect<false> | AnchorsSelect<true>;
+    kanjiCards: KanjiCardsSelect<false> | KanjiCardsSelect<true>;
+    reviewLogs: ReviewLogsSelect<false> | ReviewLogsSelect<true>;
+    syncRuns: SyncRunsSelect<false> | SyncRunsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -163,6 +175,188 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vocab".
+ */
+export interface Vocab {
+  id: string;
+  /**
+   * Bunpro reviewable_id (int) — the join key.
+   */
+  bunproReviewableId: number;
+  word: string;
+  kana?: string | null;
+  meaning?: string | null;
+  /**
+   * e.g. "N5"
+   */
+  jlpt?: string | null;
+  srsGroup?: ('beginner' | 'adept' | 'seasoned' | 'expert' | 'master') | null;
+  streak?: number | null;
+  /**
+   * Nullable — null for barely-studied items.
+   */
+  accuracy?: number | null;
+  timesStudied?: number | null;
+  nextReview?: string | null;
+  lastSyncedAt?: string | null;
+  stale?: boolean | null;
+  /**
+   * Set when the word leaves Bunpro (kept, flagged).
+   */
+  staleSince?: string | null;
+  /**
+   * Bunpro vocab slug for the lazy detail fetch.
+   */
+  slug?: string | null;
+  /**
+   * Raw Bunpro furigana string when patched.
+   */
+  furigana?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kanji".
+ */
+export interface Kanji {
+  id: string;
+  char: string;
+  meanings?: string[] | null;
+  onyomi?: string[] | null;
+  kunyomi?: string[] | null;
+  jlpt?: number | null;
+  freqRank?: number | null;
+  strokeCount?: number | null;
+  grade?: number | null;
+  /**
+   * From the Bunpro user_furigana known-kanji signal.
+   */
+  bunproKnown?: boolean | null;
+  /**
+   * Derived: # of anchor words.
+   */
+  support?: number | null;
+  /**
+   * Derived: beginner=1 … master=5.
+   */
+  avgWordSrs?: number | null;
+  /**
+   * Derived (nullable): average accuracy ignoring nulls.
+   */
+  avgAccuracy?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "anchors".
+ */
+export interface Anchor {
+  id: string;
+  kanji: string | Kanji;
+  /**
+   * Denormalized kanji char for fast grouping.
+   */
+  kanjiChar?: string | null;
+  vocab: string | Vocab;
+  readingInWord?: string | null;
+  source?: ('jmdict' | 'bunpro' | 'none') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kanjiCards".
+ */
+export interface KanjiCard {
+  id: string;
+  /**
+   * One card per kanji.
+   */
+  kanji: string | Kanji;
+  /**
+   * Denormalized kanji char.
+   */
+  kanjiChar?: string | null;
+  /**
+   * 0..9
+   */
+  stage?: number | null;
+  nextReviewAt?: string | null;
+  calibrated?: boolean | null;
+  seedStage?: number | null;
+  unlockedAt?: string | null;
+  stats?: {
+    correct?: number | null;
+    incorrect?: number | null;
+    streak?: number | null;
+    perTask?: {
+      meaning?: {
+        correct?: number | null;
+        incorrect?: number | null;
+      };
+      reading?: {
+        correct?: number | null;
+        incorrect?: number | null;
+      };
+    };
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviewLogs".
+ */
+export interface ReviewLog {
+  id: string;
+  card: string | KanjiCard;
+  /**
+   * Denormalized kanji char.
+   */
+  kanjiChar?: string | null;
+  task?: ('meaning' | 'reading' | 'contrast') | null;
+  /**
+   * Which word was shown.
+   */
+  anchorWord?: string | null;
+  answer?: string | null;
+  correct?: boolean | null;
+  stageBefore?: number | null;
+  stageAfter?: number | null;
+  at?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syncRuns".
+ */
+export interface SyncRun {
+  id: string;
+  startedAt?: string | null;
+  finishedAt?: string | null;
+  status?: ('running' | 'success' | 'error') | null;
+  /**
+   * Free-form: vocab, kanji, anchors, newCards, patched, etc.
+   */
+  counts?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  error?: string | null;
+  trigger?: ('cron' | 'manual' | 'seed') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -192,6 +386,30 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'vocab';
+        value: string | Vocab;
+      } | null)
+    | ({
+        relationTo: 'kanji';
+        value: string | Kanji;
+      } | null)
+    | ({
+        relationTo: 'anchors';
+        value: string | Anchor;
+      } | null)
+    | ({
+        relationTo: 'kanjiCards';
+        value: string | KanjiCard;
+      } | null)
+    | ({
+        relationTo: 'reviewLogs';
+        value: string | ReviewLog;
+      } | null)
+    | ({
+        relationTo: 'syncRuns';
+        value: string | SyncRun;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -274,6 +492,131 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vocab_select".
+ */
+export interface VocabSelect<T extends boolean = true> {
+  bunproReviewableId?: T;
+  word?: T;
+  kana?: T;
+  meaning?: T;
+  jlpt?: T;
+  srsGroup?: T;
+  streak?: T;
+  accuracy?: T;
+  timesStudied?: T;
+  nextReview?: T;
+  lastSyncedAt?: T;
+  stale?: T;
+  staleSince?: T;
+  slug?: T;
+  furigana?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kanji_select".
+ */
+export interface KanjiSelect<T extends boolean = true> {
+  char?: T;
+  meanings?: T;
+  onyomi?: T;
+  kunyomi?: T;
+  jlpt?: T;
+  freqRank?: T;
+  strokeCount?: T;
+  grade?: T;
+  bunproKnown?: T;
+  support?: T;
+  avgWordSrs?: T;
+  avgAccuracy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "anchors_select".
+ */
+export interface AnchorsSelect<T extends boolean = true> {
+  kanji?: T;
+  kanjiChar?: T;
+  vocab?: T;
+  readingInWord?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kanjiCards_select".
+ */
+export interface KanjiCardsSelect<T extends boolean = true> {
+  kanji?: T;
+  kanjiChar?: T;
+  stage?: T;
+  nextReviewAt?: T;
+  calibrated?: T;
+  seedStage?: T;
+  unlockedAt?: T;
+  stats?:
+    | T
+    | {
+        correct?: T;
+        incorrect?: T;
+        streak?: T;
+        perTask?:
+          | T
+          | {
+              meaning?:
+                | T
+                | {
+                    correct?: T;
+                    incorrect?: T;
+                  };
+              reading?:
+                | T
+                | {
+                    correct?: T;
+                    incorrect?: T;
+                  };
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviewLogs_select".
+ */
+export interface ReviewLogsSelect<T extends boolean = true> {
+  card?: T;
+  kanjiChar?: T;
+  task?: T;
+  anchorWord?: T;
+  answer?: T;
+  correct?: T;
+  stageBefore?: T;
+  stageAfter?: T;
+  at?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "syncRuns_select".
+ */
+export interface SyncRunsSelect<T extends boolean = true> {
+  startedAt?: T;
+  finishedAt?: T;
+  status?: T;
+  counts?: T;
+  error?: T;
+  trigger?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
