@@ -3,10 +3,37 @@
 @theme {
   --color-bg: #0b0b0f;
   --color-surface: #15161c;
+  --color-surface-2: #1c1e26;
   --color-border: #262833;
+  --color-border-bright: #333646;
   --color-fg: #ededed;
   --color-muted: #9aa0ad;
+  --color-faint: #6b7080;
   --color-accent: #7c9cff;
+
+  /* Task accents: meaning = warm vermilion (seal/hanko), reading = cool indigo. */
+  --color-meaning: #e2725b;
+  --color-meaning-soft: #3a1f1c;
+  --color-reading: #6fa8dc;
+  --color-reading-soft: #1a2733;
+
+  /* Feedback. */
+  --color-correct: #6bbf83;
+  --color-correct-soft: #16271d;
+  --color-wrong: #d96b6b;
+  --color-wrong-soft: #2a1718;
+
+  /* SRS group hues for badges. */
+  --color-srs-beginner: #8a8f9c;
+  --color-srs-adept: #6fa8dc;
+  --color-srs-seasoned: #7c9cff;
+  --color-srs-expert: #b88de0;
+  --color-srs-master: #e2c275;
+
+  --font-kanji: 'Hiragana Mincho', 'Yu Mincho', YuMincho, 'Noto Serif JP',
+    'Hiragino Mincho ProN', 'MS Mincho', serif;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
@@ -18,4 +45,102 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
   -webkit-font-smoothing: antialiased;
+  margin: 0;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.font-kanji {
+  font-family: var(--font-kanji);
+  font-weight: 500;
+  font-feature-settings: 'palt' 1;
+}
+
+/* ---- Study motion ---- */
+@keyframes ashiba-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-9px);
+  }
+  30% {
+    transform: translateX(8px);
+  }
+  45% {
+    transform: translateX(-6px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+.anim-shake {
+  animation: ashiba-shake 0.42s var(--ease-out-quint);
+}
+
+@keyframes ashiba-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anim-pulse {
+  animation: ashiba-pulse 0.34s var(--ease-out-quint);
+}
+
+@keyframes ashiba-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-rise {
+  animation: ashiba-rise 0.5s var(--ease-out-quint) both;
+}
+
+@keyframes ashiba-ink {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+.anim-ink {
+  animation: ashiba-ink 0.55s var(--ease-out-quint) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-shake,
+  .anim-pulse,
+  .anim-rise,
+  .anim-ink {
+    animation: none;
+  }
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 35%, transparent);
 }

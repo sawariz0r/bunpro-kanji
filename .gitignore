@@ -24,3 +24,6 @@ JmdictFurigana.json
 .DS_Store
 *.log
 coverage
+
+# local browser-verification screenshots
+.previews/
