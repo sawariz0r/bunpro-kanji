@@ -1,0 +1,27 @@
+# secrets — must NEVER reach the build context
+.env
+.env.*
+
+# deps / build output (rebuilt inside the image)
+node_modules
+.next
+tsconfig.tsbuildinfo
+coverage
+
+# runtime cache — lives on a persistent volume in prod, not in the image
+data/
+
+# repo meta / docs / project management — not needed at build or runtime
+.git
+.github
+.claude
+docs/
+tasks/
+tests/
+.previews/
+*.md
+.DS_Store
+*.log
+
+# NOTE: fixtures/ is intentionally NOT ignored — the image keeps it so
+# `pnpm seed` works offline in production (see Dockerfile).

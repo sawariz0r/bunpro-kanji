@@ -52,6 +52,7 @@ pnpm dev                      # http://localhost:3000  — log in at /admin/logi
 | `pnpm seed:admin` | Create the admin user (idempotent) |
 | `pnpm seed` | Seed the deck from `fixtures/` (offline) |
 | `pnpm sync` | Full live sync from Bunpro (rate-limited; ≈10 requests) |
+| `pnpm sync:cron` | Same sync, recorded as `trigger: cron` (the production daily task); `--check` = offline DB smoke test |
 | `pnpm generate:types` / `pnpm generate:importmap` | Regenerate Payload types / admin import map |
 
 ## ⚠️ Risks & security (read this)
@@ -68,4 +69,10 @@ pnpm dev                      # http://localhost:3000  — log in at /admin/logi
 
 ## Deployment
 
-Designed to deploy as a Docker container on [Coolify](https://coolify.io) with a daily sync cron and a `/healthz` health check. See [tasks/](tasks/) (M4) and the `Dockerfile` for the production setup.
+Ships as a Docker container on [Coolify](https://coolify.io): multi-stage `Dockerfile` (non-root, `/healthz` health check, no secrets baked into the image), a persistent volume for `data/cache`, a daily `pnpm sync:cron` scheduled task, and a Mongo backup routine. Full runbook: **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+
+```bash
+docker build -t ashiba .
+docker run -p 3000:3000 -v ashiba-cache:/app/data/cache \
+  -e DATABASE_URI=… -e PAYLOAD_SECRET=… -e BUNPRO_API_TOKEN=… ashiba
+```

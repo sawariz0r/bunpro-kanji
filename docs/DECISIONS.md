@@ -68,7 +68,13 @@ Cross-link related decisions with `[[D-NN]]`. When superseding, add a new entry 
 - **Rationale:** Simplest durable cache for a single-user tool; decouples M1-02 (client) and M1-03 (importers) from M1-01 (collections) so all three run in parallel; survives restarts; never bulk-fetches.
 - **Consequences:** `data/cache/` is the cache root (already gitignored via `data/cache/`). If admin-visible API cache is wanted later, add a thin collection that mirrors disk.
 
-_(Add D-11, … as decisions land.)_
+### D-11 · Docker image without Next standalone output · Accepted · 2026-06-10
+- **Context:** M4 Dockerfile. Next's `output: 'standalone'` is the usual slim-image move, but the daily cron runs `pnpm sync:cron` (tsx + `src/` + payload.config) inside the same container, which needs real pruned prod `node_modules` regardless.
+- **Decision:** 4-stage Dockerfile on `node:24-slim` with pruned prod deps + `next start`; no standalone tracing. Cron = Coolify scheduled task `0 3 * * *` → `pnpm sync:cron` in the app container.
+- **Rationale:** Standalone would ship a second traced dependency tree next to the one cron needs — near-zero net win, breaks `next start`. One tree, one truth.
+- **Consequences:** Image ~1.95 GB (sharp/Next/Payload dominate). Acceptable for a single-user Coolify box. Revisit only if image size starts to hurt.
+
+_(Add D-12, … as decisions land.)_
 
 ---
 
