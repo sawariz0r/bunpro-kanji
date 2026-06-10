@@ -83,6 +83,7 @@ _(Add D-12, … as decisions land.)_
 Format: **Date · short title** → what was discovered, why it matters, what changes as a result.
 
 - **2026-06-10 · Bunpro id type mismatch** → `included[].id` is a string, `data[].attributes.reviewable_id` is an int. Joining without casting yields an empty result (cost the brief author a full empty join). The sync join must cast; there is a dedicated test for it.
+- **2026-06-10 · Disabled inputs swallow keyboard events** → in StudySession the wrong-answer state disables the input, so its `onKeyDown` never fired and "Press Enter to continue" was dead in EVERY session type (placement/reviews/lessons) — caught by CEO testing placement. Earlier browser verification missed it because correct answers auto-advance on a timer. Fix: window-level Enter listener for the `wrong` phase (like `reveal` already had) + a clickable Continue button (was also a touch dead-end). Lesson: verify the *failure* paths in UI flows, not just the happy path.
 - **2026-06-10 · Bunpro `accuracy` can be null** → barely-studied items have null accuracy; treat as 0.6 in the K formula and ignore nulls when averaging `avgAccuracy`.
 
 - **2026-06-10 · JmdictFurigana ships a UTF-8 BOM** → the released JSON starts with `﻿`, which `JSON.parse` rejects. `parseFuriganaJson` strips a leading BOM. Caught only by running the live download in M1-03 — validates the "fetch real data once" step.

@@ -286,18 +286,25 @@ export function StudySession({ items, mode }: { items: StudyItem[]; mode: StudyM
     [phase, value, submitAnswer, task, closeReveal],
   )
 
-  // global Enter on reveal/summary screens (no focused input).
+  // global Enter when no input can be focused: the reveal screen, and the
+  // wrong-answer state (the input is disabled there, so its own onKeyDown
+  // never fires).
   useEffect(() => {
-    if (phase !== 'reveal') return
+    if (phase !== 'reveal' && phase !== 'wrong') return
     const h = (e: KeyboardEvent) => {
       if (e.key === 'Enter') {
         e.preventDefault()
-        closeReveal()
+        if (phase === 'wrong') {
+          if (task) afterFlash(task.cardId)
+        } else {
+          closeReveal()
+        }
       }
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [phase, closeReveal])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, closeReveal, task])
 
   /* -------------------------------------------------- render: summary */
 
@@ -465,6 +472,14 @@ export function StudySession({ items, mode }: { items: StudyItem[]; mode: StudyM
               <span className="mt-1 text-xs text-[var(--color-faint)]">
                 Press <Kbd>Enter</Kbd> to continue
               </span>
+              <Button
+                variant="ghost"
+                size="md"
+                className="mt-1"
+                onClick={() => afterFlash(task.cardId)}
+              >
+                Continue
+              </Button>
             </div>
           )}
           {phase === 'input' && (
