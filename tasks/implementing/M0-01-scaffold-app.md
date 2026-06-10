@@ -1,14 +1,14 @@
 ---
 id: M0-01
 title: Scaffold Next.js + Payload 3 app on Mongo (Docker), Tailwind, auth, health check
-stage: todo
+stage: implementing
 area: foundations
 milestone: M0
 priority: P0
 slice: true
 depends_on: []
 created: 2026-06-10
-owner:
+owner: scaffold-subagent
 ---
 
 ## Goal
