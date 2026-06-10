@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Small hand-trimmed KANJIDIC2 sample for offline unit tests (M1-03).
+  Real data: KANJIDIC2 © EDRDG, used under licence
+  (https://www.edrdg.org/edrdg/licence.html). Only 4 characters here.
+  Shapes mirror the real file: misc/grade, misc/stroke_count (can repeat),
+  misc/freq, misc/jlpt (OLD 1-4 scale), reading_meaning/rmgroup with
+  ja_on / ja_kun readings and English meanings (no m_lang) + a non-English
+  meaning (m_lang) that must be skipped.
+-->
+<kanjidic2>
+  <header>
+    <file_version>4</file_version>
+    <database_version>2026-100</database_version>
+    <date_of_creation>2026-06-10</date_of_creation>
+  </header>
+  <character>
+    <literal>食</literal>
+    <codepoint>
+      <cp_value cp_type="ucs">98df</cp_value>
+    </codepoint>
+    <radical>
+      <rad_value rad_type="classical">184</rad_value>
+    </radical>
+    <misc>
+      <grade>2</grade>
+      <stroke_count>9</stroke_count>
+      <freq>377</freq>
+      <jlpt>3</jlpt>
+    </misc>
+    <reading_meaning>
+      <rmgroup>
+        <reading r_type="pinyin">shi2</reading>
+        <reading r_type="ja_on">ショク</reading>
+        <reading r_type="ja_on">ジキ</reading>
+        <reading r_type="ja_kun">く.う</reading>
+        <reading r_type="ja_kun">く.らう</reading>
+        <reading r_type="ja_kun">た.べる</reading>
+        <reading r_type="ja_kun">は.む</reading>
+        <meaning>eat</meaning>
+        <meaning>food</meaning>
+        <meaning m_lang="fr">manger</meaning>
+        <meaning m_lang="es">comer</meaning>
+      </rmgroup>
+      <nanori>あき</nanori>
+    </reading_meaning>
+  </character>
+  <character>
+    <literal>降</literal>
+    <misc>
+      <grade>6</grade>
+      <stroke_count>10</stroke_count>
+      <freq>1149</freq>
+      <jlpt>2</jlpt>
+    </misc>
+    <reading_meaning>
+      <rmgroup>
+        <reading r_type="ja_on">コウ</reading>
+        <reading r_type="ja_kun">お.りる</reading>
+        <reading r_type="ja_kun">お.ろす</reading>
+        <reading r_type="ja_kun">ふ.る</reading>
+        <meaning>descend</meaning>
+        <meaning>fall</meaning>
+        <meaning>get off</meaning>
+        <meaning m_lang="fr">descendre</meaning>
+      </rmgroup>
+    </reading_meaning>
+  </character>
+  <character>
+    <literal>漢</literal>
+    <misc>
+      <grade>3</grade>
+      <stroke_count>13</stroke_count>
+      <stroke_count>14</stroke_count>
+      <freq>726</freq>
+      <jlpt>2</jlpt>
+    </misc>
+    <reading_meaning>
+      <rmgroup>
+        <reading r_type="ja_on">カン</reading>
+        <meaning>Sino-</meaning>
+        <meaning>China</meaning>
+        <meaning m_lang="fr">sino-</meaning>
+      </rmgroup>
+    </reading_meaning>
+  </character>
+  <character>
+    <literal>字</literal>
+    <misc>
+      <grade>1</grade>
+      <stroke_count>6</stroke_count>
+      <freq>485</freq>
+      <jlpt>4</jlpt>
+    </misc>
+    <reading_meaning>
+      <rmgroup>
+        <reading r_type="ja_on">ジ</reading>
+        <reading r_type="ja_kun">あざ</reading>
+        <reading r_type="ja_kun">あざな</reading>
+        <meaning>character</meaning>
+        <meaning>letter</meaning>
+        <meaning>word</meaning>
+        <meaning m_lang="fr">caractere</meaning>
+      </rmgroup>
+    </reading_meaning>
+  </character>
+</kanjidic2>

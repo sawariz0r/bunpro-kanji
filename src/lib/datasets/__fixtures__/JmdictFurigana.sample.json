@@ -1,0 +1,48 @@
+[
+  {
+    "text": "食べる",
+    "reading": "たべる",
+    "furigana": [
+      { "ruby": "食", "rt": "た" },
+      { "ruby": "べる" }
+    ]
+  },
+  {
+    "text": "降りる",
+    "reading": "おりる",
+    "furigana": [
+      { "ruby": "降", "rt": "お" },
+      { "ruby": "りる" }
+    ]
+  },
+  {
+    "text": "漢字",
+    "reading": "かんじ",
+    "furigana": [
+      { "ruby": "漢字", "rt": "かんじ" }
+    ]
+  },
+  {
+    "text": "定食",
+    "reading": "ていしょく",
+    "furigana": [
+      { "ruby": "定食", "rt": "ていしょく" }
+    ]
+  },
+  {
+    "text": "辛い",
+    "reading": "からい",
+    "furigana": [
+      { "ruby": "辛", "rt": "から" },
+      { "ruby": "い" }
+    ]
+  },
+  {
+    "text": "辛い",
+    "reading": "つらい",
+    "furigana": [
+      { "ruby": "辛", "rt": "つら" },
+      { "ruby": "い" }
+    ]
+  }
+]
