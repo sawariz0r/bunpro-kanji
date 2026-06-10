@@ -1,14 +1,14 @@
 ---
 id: M1-02
 title: Bunpro HTTP client (auth, throttle, backoff, cache) — read-only
-stage: todo
+stage: implementing
 area: api
 milestone: M1
 priority: P0
 slice: true
 depends_on: [M0-02]
 created: 2026-06-10
-owner:
+owner: subagent-bunpro-client
 ---
 
 ## Goal

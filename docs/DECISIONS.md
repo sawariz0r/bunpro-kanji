@@ -62,7 +62,13 @@ Cross-link related decisions with `[[D-NN]]`. When superseding, add a new entry 
 - **Rationale:** `@payloadcms/next@3.85.1` peer allows Next `>=16.2.6 <17`; matching the template's intended Next-16 idioms (turbopack config) is lower-friction than downgrading to 15.4. degit is deterministic + TTY-free.
 - **Consequences:** Tailwind v4 used (no config file). Future agents must NOT run `create-payload-app` headless. Keep deps pinned; bump deliberately.
 
-_(Add D-10, … as decisions land.)_
+### D-10 · Bunpro response cache + dataset cache live on disk, not Mongo · Accepted · 2026-06-10
+- **Context:** The brief says "cache all responses". A DB cache (Payload collection) would give admin visibility but couples the Bunpro client to the collections task, blocking parallel work; vocab-detail must be cached "permanently".
+- **Decision:** Cache raw Bunpro responses and downloaded open datasets to disk under `data/cache/` (gitignored). Observability of sync comes from the `syncRuns` collection, not the raw cache.
+- **Rationale:** Simplest durable cache for a single-user tool; decouples M1-02 (client) and M1-03 (importers) from M1-01 (collections) so all three run in parallel; survives restarts; never bulk-fetches.
+- **Consequences:** `data/cache/` is the cache root (already gitignored via `data/cache/`). If admin-visible API cache is wanted later, add a thin collection that mirrors disk.
+
+_(Add D-11, … as decisions land.)_
 
 ---
 

@@ -1,14 +1,14 @@
 ---
 id: M1-01
 title: Payload collections for the domain model
-stage: todo
+stage: implementing
 area: foundations
 milestone: M1
 priority: P0
 slice: true
 depends_on: [M0-01]
 created: 2026-06-10
-owner:
+owner: subagent-collections
 ---
 
 ## Goal

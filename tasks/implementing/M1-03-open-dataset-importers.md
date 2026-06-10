@@ -1,14 +1,14 @@
 ---
 id: M1-03
 title: KANJIDIC2 + JmdictFurigana importers
-stage: todo
+stage: implementing
 area: api
 milestone: M1
 priority: P0
 slice: true
 depends_on: [M1-01]
 created: 2026-06-10
-owner:
+owner: subagent-importers
 ---
 
 ## Goal
